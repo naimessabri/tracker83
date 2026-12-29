@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Tracker%2083%20kg%22%2C%20%22short_name%22%3A%20%2283%20kg%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%230f1115%22%2C%20%22theme_color%22%3A%20%22%230f1115%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520100%2520100%2527%253E%253Crect%2520width%253D%2527100%2527%2520height%253D%2527100%2527%2520rx%253D%252722%2527%2520fill%253D%2527%25230f1115%2527/%253E%253Ctext%2520x%253D%252750%2527%2520y%253D%252764%2527%2520font-size%253D%252740%2527%2520font-weight%253D%2527700%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523ff6a3d%2527%2520font-family%253D%2527sans-serif%2527%253E83%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%230f1115%27/%3E%3Ctext%20x%3D%2750%27%20y%3D%2764%27%20font-size%3D%2740%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23ff6a3d%27%20font-family%3D%27sans-serif%27%3E83%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%230f1115%27/%3E%3Ctext%20x%3D%2750%27%20y%3D%2764%27%20font-size%3D%2740%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23ff6a3d%27%20font-family%3D%27sans-serif%27%3E83%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="83 kg">
+<title>Tracker 83 kg</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262a33;--tx:#e8eaf0;--mut:#8b91a1;--acc:#ff6a3d;--ok:#3ecf8e;--bl:#5aa9ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;padding-bottom:84px}
+header{padding:18px 16px 4px}
+h1{font-size:20px;margin:0}
+.sub{color:var(--mut);font-size:13px}
+main{padding:12px 16px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.v{font-size:28px;font-weight:700}
+.v small{font-size:14px;color:var(--mut);font-weight:400}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--ok))}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12141a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:14px 0;background:none;border:0;color:var(--mut);font-size:14px}
+nav button.on{color:var(--acc);font-weight:700}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0f1115;color:var(--tx);font-size:16px}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:700;font-size:16px}
+.btn.alt{background:var(--line);color:var(--tx)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--mut)}
+.tag.mma{background:#3a1d14;color:var(--acc)}
+.del{background:none;border:0;color:var(--mut);font-size:18px}
+svg{width:100%;height:auto;display:block}
+.hide{display:none}
+.note{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><h1>Tracker recomposition 83 kg</h1><div class="sub">1m82 · MMA le lundi 20h15–21h45 · FedEx nuit / M1 QSE</div></header>
+<main>
+<section id="p-home">
+  <div class="card">
+    <div class="grid">
+      <div><div class="k">Poids actuel</div><div class="v" id="cur">–</div></div>
+      <div><div class="k">Objectif</div><div class="v">83,0 <small>kg</small></div></div>
+      <div><div class="k">Reste à perdre</div><div class="v" id="left">–</div></div>
+      <div><div class="k">Séances 7 derniers jours</div><div class="v" id="wk">–</div></div>
+    </div>
+    <div class="bar"><i id="gauge" style="width:0"></i></div>
+    <div class="note" id="gtxt"></div>
+  </div>
+  <div class="card"><div class="k">Prochaine pesée à jeun</div><div class="v" id="nextw" style="font-size:20px">–</div>
+    <div class="note">Décision 29/12/2026 : pesée prévue le 31/12 (au lieu du 01/01).</div></div>
+  <div class="card"><div class="k">Prochain MMA</div><div class="v" id="nextm" style="font-size:20px">–</div>
+    <button class="btn alt" id="mmaQuick">MMA fait aujourd'hui ✔</button></div>
+  <div class="card"><div class="k">Courbe de poids</div><div id="chart1"></div></div>
+  <div class="card"><div class="k">Repères de force</div><div id="forceList"></div>
+    <div class="note">Source : PDF. Touche un statut pour le changer.</div></div>
+</section>
+
+<section id="p-weight" class="hide">
+  <div class="card"><div class="k">Nouvelle pesée</div>
+    <label>Date</label><input type="date" id="wDate">
+    <label>Poids à jeun (kg)</label><input type="number" step="0.1" inputmode="decimal" id="wKg" placeholder="86,4">
+    <div class="grid"><div><label>Sommeil /10</label><input type="number" min="0" max="10" id="wSl"></div>
+    <div><label>Énergie /10</label><input type="number" min="0" max="10" id="wEn"></div></div>
+    <label>Note</label><input id="wNote" placeholder="post-nuit, hydratation…">
+    <button class="btn" id="wAdd">Ajouter la pesée</button></div>
+  <div class="card"><div class="k">Courbe + moyenne lissée</div><div id="chart2"></div>
+    <div class="note">Hypothèse : moyenne lissée = moyenne des 2 dernières pesées (colle à 88,2 du PDF).</div></div>
+  <div class="card"><div class="k">Historique</div><div id="wList"></div></div>
+</section>
+
+<section id="p-sess" class="hide">
+  <div class="card"><div class="k">Nouvelle séance</div>
+    <label>Date</label><input type="date" id="sDate">
+    <label>Type</label><select id="sType"><option>MMA/JJB</option><option>Pecs/Triceps</option><option>Dos/Biceps</option><option>Épaules</option><option>Jambes/Abdos</option><option>Cardio LISS</option><option>Running</option><option>Musculation</option></select>
+    <label>Focus / charge</label><input id="sFocus" placeholder="Bench 100 kg…">
+    <div class="grid"><div><label>Durée (min)</label><input type="number" id="sDur" inputmode="numeric"></div>
+    <div><label>Ressenti /10</label><input type="number" min="0" max="10" id="sFeel"></div></div>
+    <label>Bench (kg), seulement si tu en as fait</label><input type="number" step="0.5" inputmode="decimal" id="sBench" placeholder="optionnel">
+    <button class="btn" id="sAdd">Ajouter la séance</button></div>
+  <div class="card"><div class="k">Journal</div><div id="sList"></div></div>
+  <div class="card"><div class="k">Données</div>
+    <button class="btn alt" id="exp">Exporter (JSON)</button>
+    <button class="btn alt" id="imp">Importer</button><input type="file" id="impf" class="hide" accept=".json">
+    <button class="btn alt" id="rst">Remettre les données du PDF</button>
+    <div class="note">Tout reste sur ton appareil (stockage du navigateur). Rien n'est envoyé.</div></div>
+</section>
+</main>
+<nav><button data-p="home" class="on">Accueil</button><button data-p="weight">Poids</button><button data-p="sess">Séances</button></nav>
+<script>
+const START=90.0, GOAL=83.0, KEY='tracker83.v1';
+const FORCE=[['Bench Press (pecs)','100 kg',['Acquis','En cours','Actif']],['Développé incliné','Maintien force',['En cours','Acquis','Actif']],['Dos / biceps & épaules','Volume contrôlé',['Actif','En cours','Acquis']],['MMA (lundi 20h15-21h45)','90 min / sem',['Prioritaire','Actif','En cours']]];
+const seed=()=>({f:FORCE.map(x=>({n:x[0],c:x[1],s:x[2][0]})),
+ w:[
+  {d:'2026-12-18',kg:90.0,sl:7,en:7,n:'Point de départ, pesée à jeun standardisée'},
+  {d:'2026-12-23',kg:86.4,sl:null,en:null,n:'Post-nuit de travail (eau + compote) : variation d\'hydratation possible'}],
+ s:[
+  {d:'2026-12-14',t:'MMA/JJB',f:'Sparring & lutte',dur:90,fe:8},
+  {d:'2026-12-16',t:'Pecs/Triceps',f:'Bench 100 kg',dur:65,fe:8,bn:100},
+  {d:'2026-12-17',t:'Cardio LISS',f:'Tapis incliné / vélo zone 2',dur:45,fe:7},
+  {d:'2026-12-21',t:'Épaules',f:'Superset élévations + OHP',dur:null,fe:null},
+  {d:'2026-12-21',t:'Cardio LISS',f:'Marche inclinée',dur:22,fe:null},
+  {d:'2026-12-27',t:'Running',f:'7 km, 4 min 54/km',dur:null,fe:null},
+  {d:'2026-12-27',t:'Musculation',f:'Épaules & biceps',dur:null,fe:null},
+  {d:'2026-12-28',t:'Musculation',f:'Pecs & triceps',dur:null,fe:null},
+  {d:'2026-12-29',t:'Musculation',f:'Dos',dur:null,fe:null}]});
+let D=JSON.parse(localStorage.getItem(KEY)||'null')||seed();if(!D.f)D.f=seed().f;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(D));
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toFixed(1).replace('.',',');
+const fd=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const iso=d=>d.toISOString().slice(0,10);
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return iso(d)};
+function wk(s){const d=new Date(s+'T12:00:00Z');const n=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-n+3);
+ const y=new Date(Date.UTC(d.getUTCFullYear(),0,4));return 1+Math.round(((d-y)/864e5-3+((y.getUTCDay()+6)%7))/7)}
+function sorted(){return [...D.w].sort((a,b)=>a.d.localeCompare(b.d))}
+function smooth(a){return a.map((x,i)=>i?(x.kg+a[i-1].kg)/2:x.kg)}
+function chart(el,withAvg){
+ const a=sorted(); if(a.length<1){$(el).textContent='Aucune pesée';return}
+ const W=340,H=190,p={l:34,r:10,t:10,b:24};
+ const sm=smooth(a), all=a.map(x=>x.kg).concat(withAvg?sm:[],[GOAL]);
+ let lo=Math.floor(Math.min(...all)-.5),hi=Math.ceil(Math.max(...all)+.5);
+ const t0=new Date(a[0].d).getTime(),t1=Math.max(new Date(a[a.length-1].d).getTime(),t0+7*864e5);
+ const X=d=>p.l+(new Date(d).getTime()-t0)/(t1-t0)*(W-p.l-p.r), Y=v=>p.t+(hi-v)/(hi-lo)*(H-p.t-p.b);
+ let g='';for(let v=lo;v<=hi;v++)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262a33"/><text x="${p.l-6}" y="${Y(v)+4}" fill="#8b91a1" font-size="10" text-anchor="end">${v}</text>`;
+ g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(GOAL)}" y2="${Y(GOAL)}" stroke="#3ecf8e" stroke-dasharray="4 4"/><text x="${W-p.r}" y="${Y(GOAL)-4}" fill="#3ecf8e" font-size="10" text-anchor="end">objectif 83</text>`;
+ const path=(arr)=>arr.map((v,i)=>(i?'L':'M')+X(a[i].d)+' '+Y(v)).join(' ');
+ if(withAvg&&a.length>1)g+=`<path d="${path(sm)}" fill="none" stroke="#5aa9ff" stroke-width="2" stroke-dasharray="5 3"/>`;
+ g+=`<path d="${path(a.map(x=>x.kg))}" fill="none" stroke="#ff6a3d" stroke-width="2.5"/>`;
+ a.forEach(x=>g+=`<circle cx="${X(x.d)}" cy="${Y(x.kg)}" r="4" fill="#ff6a3d"/>`);
+ g+=`<text x="${p.l}" y="${H-6}" fill="#8b91a1" font-size="10">${fd(a[0].d).slice(0,5)}</text><text x="${W-p.r}" y="${H-6}" fill="#8b91a1" font-size="10" text-anchor="end">${fd(a[a.length-1].d).slice(0,5)}</text>`;
+ $(el).innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`+(withAvg?'<div class="note"><span style="color:#ff6a3d">━</span> pesée · <span style="color:#5aa9ff">╌</span> moyenne lissée</div>':'');
+}
+function nextMonday(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());const n=(8-d.getUTCDay())%7||7;
+ const day=d.getUTCDay(); const add=day===1?0:(8-day)%7; d.setUTCDate(d.getUTCDate()+add);return iso(d)}
+function render(){
+ const a=sorted(),last=a[a.length-1];
+ $('cur').innerHTML=last?fmt(last.kg)+' <small>kg</small>':'–';
+ const left=last?Math.max(0,last.kg-GOAL):null;
+ $('left').innerHTML=left!=null?fmt(left)+' <small>kg</small>':'–';
+ const lost=last?START-last.kg:0;
+ $('gauge').style.width=Math.max(0,Math.min(100,lost/(START-GOAL)*100))+'%';
+ $('gtxt').textContent=last?`${fmt(lost)} kg perdus sur ${fmt(START-GOAL)} kg (départ ${fmt(START)} kg)`:'';
+ const lim=new Date();lim.setDate(lim.getDate()-6);
+ $('wk').textContent=D.s.filter(s=>s.d>=iso(lim)).length;
+ const nd=a.length?new Date(last.d+'T12:00:00Z'):new Date();
+ let nw='2026-12-31'; if(last&&last.d>='2026-12-31'){nd.setUTCDate(nd.getUTCDate()+7);nw=iso(nd)}
+ $('nextw').textContent=fd(nw)+' · S'+wk(nw);
+ const nm=nextMonday();$('nextm').textContent=(nm===today()?'Aujourd\'hui ':'')+'lundi '+fd(nm)+' · 20h15–21h45';
+ const bs=D.s.filter(z=>z.bn).sort((a,b)=>b.d.localeCompare(a.d)),bl=bs[0]?` · dernier test ${bs[0].bn} kg le ${fd(bs[0].d).slice(0,5)}`:' · pas de test enregistré';
+ $('forceList').innerHTML=D.f.map((x,i)=>`<div class="row"><div><b>${x.n}</b><div class="note">${x.c}${i===0?bl:''}</div></div><button class="tag" data-f="${i}">${x.s}</button></div>`).join('');
+ chart('chart1',false);chart('chart2',true);
+ const sm=smooth(a);
+ $('wList').innerHTML=[...a].reverse().map((x,i)=>{const idx=a.length-1-i,prev=a[idx-1],dv=prev?x.kg-prev.kg:0;
+  return `<div class="row"><div><b>${fmt(x.kg)} kg</b> <span class="tag">S${wk(x.d)}</span> <span class="note">lissé ${fmt(sm[idx])} · ${dv>0?'+':''}${fmt(dv)}</span><div class="note">${fd(x.d)}${x.sl!=null?' · sommeil '+x.sl+'/10':''}${x.en!=null?' · énergie '+x.en+'/10':''}${x.n?' · '+x.n:''}</div></div><button class="del" data-w="${D.w.indexOf(x)}">✕</button></div>`}).join('')||'<div class="note">Rien encore</div>';
+ $('sList').innerHTML=[...D.s].map((x,i)=>({x,i})).sort((p,q)=>q.x.d.localeCompare(p.x.d)).map(({x,i})=>
+  `<div class="row"><div><b>${x.t}</b> <span class="tag ${x.t==='MMA/JJB'?'mma':''}">${fd(x.d).slice(0,5)}</span><div class="note">${x.f||''}${x.dur?' · '+x.dur+' min':''}${x.fe?' · ressenti '+x.fe+'/10':''}${x.bn?' · bench '+x.bn+' kg':''}</div></div><button class="del" data-s="${i}">✕</button></div>`).join('')||'<div class="note">Rien encore</div>';
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ ['home','weight','sess'].forEach(p=>$('p-'+p).classList.toggle('hide',p!==b.dataset.p));scrollTo(0,0)});
+$('wDate').value=$('sDate').value=today();
+$('wAdd').onclick=()=>{const kg=parseFloat($('wKg').value.replace(',','.'));if(!kg||kg<40||kg>200)return alert('Poids invalide');
+ D.w.push({d:$('wDate').value,kg,sl:$('wSl').value?+$('wSl').value:null,en:$('wEn').value?+$('wEn').value:null,n:$('wNote').value});
+ ['wKg','wSl','wEn','wNote'].forEach(i=>$(i).value='');save();render()};
+$('sAdd').onclick=()=>{D.s.push({d:$('sDate').value,t:$('sType').value,f:$('sFocus').value,dur:$('sDur').value?+$('sDur').value:null,fe:$('sFeel').value?+$('sFeel').value:null,bn:$('sBench').value?+$('sBench').value:null});
+ ['sFocus','sDur','sFeel','sBench'].forEach(i=>$(i).value='');save();render()};
+$('mmaQuick').onclick=()=>{D.s.push({d:today(),t:'MMA/JJB',f:'Cours du lundi',dur:90,fe:null});save();render()};
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.f!==undefined){const o=['Acquis','En cours','Actif','Prioritaire'];const x=D.f[+t.dataset.f];x.s=o[(o.indexOf(x.s)+1)%4];save();render()}
+ if(t.dataset.w!==undefined){D.w.splice(+t.dataset.w,1);save();render()}
+ if(t.dataset.s!==undefined){D.s.splice(+t.dataset.s,1);save();render()}});
+$('exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='tracker83.json';a.click()};
+$('imp').onclick=()=>$('impf').click();
+$('impf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);if(j.w&&j.s){D=j;save();render()}else alert('Fichier invalide')}catch{alert('Fichier invalide')}})};
+$('rst').onclick=()=>{if(confirm('Remplacer tes données par celles du PDF ?')){D=seed();save();render()}};
+render();
+</script>
+</body>
+</html>
